@@ -1,0 +1,60 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+
+        {
+            "name": "HTML - Chrome",
+            "type": "chrome",
+            "request": "launch",
+            "url": "http://127.0.0.1:5500/index.html",
+            "webRoot": "${workspaceFolder}"
+        },
+
+        {
+            "name": "HTML - Edge",
+            "type": "msedge",
+            "request": "launch",
+            "url": "http://127.0.0.1:5500/index.html",
+            "webRoot": "${workspaceFolder}"
+        },
+
+        {
+            "name": "Attach Chrome",
+            "type": "chrome",
+            "request": "attach",
+            "port": 9222,
+            "webRoot": "${workspaceFolder}"
+        },
+
+        {
+            "name": "Node.js",
+            "type": "node",
+            "request": "launch",
+            "program": "${workspaceFolder}/server.js",
+            "cwd": "${workspaceFolder}"
+        },
+
+        {
+            "name": "npm start",
+            "type": "node-terminal",
+            "request": "launch",
+            "command": "npm start"
+        },
+
+        {
+            "name": "React",
+            "type": "chrome",
+            "request": "launch",
+            "url": "http://localhost:3000",
+            "webRoot": "${workspaceFolder}"
+        },
+
+        {
+            "name": "Next.js",
+            "type": "chrome",
+            "request": "launch",
+            "url": "http://localhost:3000",
+            "webRoot": "${workspaceFolder}"
+        }
+    ]
+}

@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pavan Balsaraf — Full Stack Java Developer + AI</title>
+<meta name="description" content="Portfolio of Rohan Mehta, Full Stack Java Developer specializing in Spring Boot, React and Next.js.">
+
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+<!-- Icons -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<!-- GSAP -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Custom cursor -->
+<div class="cursor-snake" id="cursorSnake"></div>
+
+<!-- Scroll progress -->
+<div class="scroll-progress" id="scrollProgress"></div>
+
+<!-- Loader -->
+<div class="loader" id="loader">
+  <div class="loader-inner">
+    <span class="loader-bracket">&lt;</span>
+    <span class="loader-name">PB</span>
+    <span class="loader-bracket">/&gt;</span>
+  </div>
+  <div class="loader-bar"><div class="loader-fill" id="loaderFill"></div></div>
+</div>
+
+<!-- Background canvas -->
+<canvas id="bgCanvas"></canvas>
+
+<!-- Nav -->
+<header class="nav" id="nav">
+  <a href="#home" class="nav-logo">PB <span class="dot">.</span></a>
+  <nav class="nav-links" id="navLinks">
+    <a href="#about">About</a>
+    <a href="#skills">Skills</a>
+    <a href="#projects">Projects</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <div class="nav-actions">
+    <button class="icon-btn" id="themeToggle" title="Toggle theme"><i class="fa-solid fa-circle-half-stroke"></i></button>
+    <a href="#contact" class="btn btn-small btn-primary">Let's talk</a>
+  </div>
+  <button class="nav-burger" id="navBurger"><span></span><span></span><span></span></button>
+</header>
+
+<main>
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="hero-grid"></div>
+    <div class="hero-content">
+      <p class="eyebrow reveal-up"><span class="eyebrow-dot"></span> Hi, I'm</p>
+      <h1 class="hero-name reveal-up">Pavan Balsaraf</h1>
+      <div class="hero-role reveal-up">
+        <span id="typedRole">Full Stack Developer</span><span class="caret">|</span>
+      </div>
+      <p class="hero-desc reveal-up">Engineering student graduating in 2027, <p class="hero-desc reveal-up">
+I build secure, scalable, and responsive web(HTML, CSS , JS) applications using Java, Spring Boot, React.js, Next.js, MySQL, and REST APIs. Along with modern development practices,
+ I utilize AI tools such as ChatGPT, GitHub Copilot, Cursor AI, Claude AI, Gemini, and VS Code AI extensions to write cleaner code, solve complex problems, and increase development productivity.
+</p>
+      <div class="hero-actions reveal-up">
+        <a href="#projects" class="btn btn-primary magnetic">View Projects</a>
+        <a href="#contact" class="btn btn-ghost magnetic">Contact Me</a>
+      </div>
+      <div class="hero-socials reveal-up">
+        <a href="https://github.com/Pavanone1" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+        <a href="https://www.linkedin.com/in/pavan-balsaraf-894a2237a/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+        <a href="https://instagram.com" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+        <a href="mailto:balsarafpavan4@gmail.com" aria-label="Email"><i class="fa-solid fa-envelope"></i></a>
+      </div>
+    </div>
+    <div class="scroll-hint">
+      <span>Scroll</span>
+      <div class="scroll-hint-line"></div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="section" id="about">
+    <div class="section-head reveal-up">
+      <p class="section-eyebrow">1 — About</p>
+      <h2 class="section-title">Building things that work, and look good doing it.</h2>
+    </div>
+    <div class="about-grid">
+      <div class="about-copy reveal-up">
+        <p>I'm a passionate Full Stack Developer dedicated to creating modern, scalable, and user-focused web applications. I enjoy turning ideas into meaningful digital experiences through creativity, problem-solving, and continuous learning.</p>
+        <p>I strive to build reliable, high-quality solutions with attention to detail, clean design, and performance. Every project is an opportunity to learn, innovate, and deliver something valuable.</p>
+        <div class="about-goals">
+          <div class="goal-chip"><i class="fa-solid fa-graduation-cap"></i> Career goal: SDE at a product company</div>
+          <div class="goal-chip"><i class="fa-solid fa-code-branch"></i>  Currently exploring: Full Stack Development & Scalable Web Applications</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section class="section" id="skills">
+    <div class="section-head reveal-up">
+      <p class="section-eyebrow">2 — Skills</p>
+      <h2 class="section-title">The stack behind the screen.</h2>
+    </div>
+    <div class="skills-grid" id="skillsGrid"></div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section class="section" id="projects">
+    <div class="section-head reveal-up">
+      <p class="section-eyebrow">3 — Projects</p>
+      <h2 class="section-title">Selected work.</h2>
+    </div>
+    <div class="projects-grid" id="projectsGrid"></div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="section" id="contact">
+    <div class="section-head reveal-up">
+      <p class="section-eyebrow">4 — Contact</p>
+      <h2 class="section-title">Let's build something.</h2>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-info reveal-up">
+        <p class="contact-lead">Have a project or want to chat? My inbox is open.</p>
+        <ul class="contact-list">
+          <li><i class="fa-solid fa-envelope"></i> balsarafpavan4@gmail.com</li>
+          <li><i class="fa-solid fa-phone"></i> +91 7768031584</li>
+          <li><i class="fa-solid fa-location-dot"></i> Pune,Maharashtra, India</li>
+        </ul>
+        <div class="contact-socials">
+          <a href="https://github.com/Pavanone1" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+          <a href="https://linkedin.com" target="_blank" rel="noopener"><i class="fa-brands fa-linkedin-in"></i></a>
+          <a href="https://instagram.com" target="_blank" rel="noopener"><i class="fa-brands fa-instagram"></i></a>
+        </div>
+      </div>
+      <form class="contact-form reveal-up" id="contactForm" action="https://formspree.io/f/xwvdybnb" method="POST">
+        <input type="hidden" name="_from_name" value=" PB Portfolio">
+        <div class="form-row"></div>
+        <div class="form-row">
+          <div class="form-field">
+            <input type="text" id="fName" name="name" placeholder=" " required>
+            <label for="fName">Name</label>
+            <span class="field-error" id="errName"></span>
+          </div>
+          <div class="form-field">
+            <input type="email" id="fEmail" name="email" placeholder=" " required>
+            <label for="fEmail">Email</label>
+            <span class="field-error" id="errEmail"></span>
+          </div>
+        </div>
+        <div class="form-field">
+          <textarea id="fMessage" name="message" rows="4" placeholder=" " required></textarea>
+          <label for="fMessage">Message (Don't just visit—say Something!)</label>
+          <span class="field-error" id="errMessage"></span>
+        </div>
+        <button type="submit" class="btn btn-primary send-btn magnetic">
+          <span>Send Message</span>
+          <i class="fa-solid fa-paper-plane"></i>
+        </button>
+        <p class="form-note" id="formNote" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <p>© <span id="year"></span> Pavan Balsaraf. All rights reserved.</p>
+  <button class="back-to-top" id="backToTop" aria-label="Back to top"><i class="fa-solid fa-arrow-up"></i></button>
+</footer>
+
+<script src="data.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
